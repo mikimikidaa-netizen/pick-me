@@ -1,0 +1,145 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PICK ME.</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#070A12"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PICK ME.">
+<style>
+:root{--ink:#070A12;--navy:#0E1526;--line:#1D2740;--lime:#B8FF3D;--azure:#3D7BFF;--mute:#8A93A8;--tx:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--ink);color:var(--tx);font:16px/1.6 "Hiragino Sans","Zen Kaku Gothic New",system-ui,sans-serif;overscroll-behavior:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:10}
+#app{max-width:440px;margin:0 auto;padding:20px 20px 110px;animation:in .28s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pl{50%{opacity:.3}}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;transition:transform .12s}button:active{transform:scale(.96)}
+h1,h2,h3,p{margin:0}
+.logo{font:700 32px/1.2 "Avenir Next",Futura,system-ui,sans-serif;letter-spacing:-.5px;margin-top:20px}.logo i{color:var(--lime);font-style:normal}
+.mute{color:var(--mute)}.sm{font-size:13px}.xs{font-size:11px}
+.card{background:var(--navy);border:1px solid var(--line);border-radius:18px}
+.mode{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:18px;margin-top:12px}
+.mode.p{background:var(--lime);color:var(--ink);border:0}.mode b{display:block}.mode span{font-size:13px;opacity:.7}
+.mode em{font-size:26px;font-style:normal}
+.cta{display:block;width:100%;height:56px;border-radius:16px;background:var(--lime);color:var(--ink);font-weight:700}
+.cta.s{background:none;color:var(--tx);border:1px solid var(--line)}
+.chip{height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);margin:0 8px 8px 0;font-size:14px}.chip.on{background:var(--lime);color:var(--ink);border-color:var(--lime);font-weight:700}
+input[type=text],input[type=number],input[type=date]{width:100%;height:48px;border-radius:12px;background:var(--navy);border:1px solid var(--line);padding:0 14px;outline:0}input:focus{border-color:var(--lime)}
+label.f{display:block;margin:20px 0 8px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(7,10,18,.95);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar a{flex:1;text-align:center;padding:12px 0 8px;color:var(--mute);text-decoration:none;font-size:11px}.bar a b{display:block;font-size:20px;font-weight:400}.bar a.on{color:var(--lime)}
+.fix{position:fixed;left:0;right:0;bottom:0;z-index:6;max-width:440px;margin:0 auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--ink) 35%);display:flex;gap:8px}
+.ic{width:56px;height:56px;border-radius:16px;border:1px solid var(--line);font-size:22px;flex:none}
+.hero{margin:-20px -20px 0;padding:70px 20px 28px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.hero .em{position:absolute;right:20px;top:64px;font-size:60px}.hero h1{font-size:28px;line-height:1.3}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:-18px;position:relative}.st div{padding:12px}.st p:first-child{font-size:11px;color:var(--mute)}.st p+p{font-weight:700;font-size:14px}
+ol{list-style:none;margin:16px 0 0 6px;padding:0 0 0 20px;border-left:1px solid var(--line)}ol li{position:relative;margin-bottom:16px}ol li::before{content:"";position:absolute;left:-26px;top:9px;width:10px;height:10px;border-radius:5px;background:var(--lime)}
+.spot{padding:14px}.spot a{color:var(--azure);font-size:13px}
+.row{display:flex;align-items:center;margin-top:12px;overflow:hidden}.row>a{flex:1;display:flex;gap:12px;align-items:center;padding:12px;color:inherit;text-decoration:none;min-width:0}
+.th{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:24px;flex:none}
+.row b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row button{width:46px;height:52px;font-size:20px}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);background:var(--lime);color:var(--ink);font-weight:700;padding:8px 16px;border-radius:99px;z-index:20}
+.orb{position:relative;width:180px;height:180px;margin:0 auto}.orb i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(184,255,61,.3)}.orb s{position:absolute;inset:0;animation:spin 2.4s linear infinite}.orb s::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:6px;background:var(--lime)}
+.orb u{position:absolute;inset:24px;animation:spin 3.6s linear infinite reverse}.orb u::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:6px;background:var(--azure)}.orb p{position:absolute;inset:0;display:grid;place-items:center;font:700 20px system-ui;animation:pl 1.6s infinite}
+.back{width:44px;height:44px;margin-left:-10px;font-size:22px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div id="app"></div><div id="nav"></div>
+<script>
+const $=s=>document.querySelector(s),pick=a=>a[Math.floor(Math.random()*a.length)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=null;try{S=JSON.parse(localStorage.getItem('pk')||'null')}catch(e){}
+S=S||{h:[],f:[],d:[],x:[],ng:[],set:{b:10000,t:'電車'}};
+const save=()=>{try{localStorage.setItem('pk',JSON.stringify(S))}catch(e){}};
+const yen=n=>n?'¥'+n.toLocaleString():'無料';
+const C={eat:{c:1200,m:60,kw:['食べ放題','グルメ','食事','ランチ'],d:'食事の時間です。気になる店を探して入ってみましょう。',i:['地元の定食屋','町中華','商店街の食べ歩き','評判のラーメン店','季節の食材を使う食堂']},
+cafe:{c:700,m:50,kw:['カフェ','休憩'],d:'ひと息つく時間。窓際や静かな席があると理想です。',i:['雰囲気の良いカフェ','老舗の喫茶店','焼き菓子の店','本が読めるカフェ']},
+sight:{c:500,m:70,kw:['絶景','観光','美術','夜景','展望'],d:'景色や展示を楽しむ時間です。',i:['見晴らしの良い展望スポット','小さな美術館','歴史のある神社や寺','夕景のきれいな高台']},
+nature:{c:0,m:60,kw:['自然','公園','散歩','アクティブ'],d:'歩きながら季節を感じる時間です。',i:['緑の多い大きな公園','川沿いの遊歩道','植物園や庭園','丘の上の散策路']},
+sea:{c:0,m:60,kw:['海','ビーチ','水辺'],d:'水辺で景色と風を楽しみます。',i:['海辺の散歩道','港の見える公園','湖畔のベンチ']},
+onsen:{c:900,m:90,kw:['温泉','銭湯','風呂'],d:'体を温めて一日を締めます。',i:['日帰り温泉','昔ながらの銭湯','スパ施設']},
+fun:{c:1500,m:90,kw:['遊び','ゲーム','ボウリング','アクティブ'],d:'体を動かして盛り上がる時間です。',i:['ボウリングやアミューズメント','謎解きや脱出ゲーム','クライミング体験','ミニゴルフ']}};
+const TH=[['{a}食から組み立てる一日','昼のごちそうを軸に、前後を気ままに歩く流れ。','食事を中心に据えると、移動も寄り道も楽しくなるため。','🍜',['#2B3A0A','#B8FF3D'],['cafe','sight','eat','nature','cafe']],
+['{a}静と動を行き来する一日','歩く時間と休む時間を交互に入れた、疲れにくい構成。','動きと休息のバランスで一日を長く楽しめるため。','🚶',['#0F2A6B','#3D7BFF'],['nature','cafe','fun','eat','sight']],
+['{a}小さな発見をつなぐ寄り道さんぽ','有名どころより、通り道の発見を拾い集める半日。','予定を詰め込まず、偶然を楽しめるため。','🧭',['#1A1040','#7B5CFF'],['sight','cafe','nature','eat']],
+['{a}ご褒美で締める一日','前半に体験、最後に温まるか甘いもので締める流れ。','終わりに楽しみがあると満足度が上がるため。','🎁',['#40200F','#FF9F3D'],['sight','eat','fun','onsen']],
+['{a}景色を主役にした一日','見晴らしと水辺と緑を巡る、視覚中心の流れ。','景色の良い場所は思い出に残りやすいため。','🌅',['#0F3A40','#3DFFD0'],['sight','nature','sea','eat','cafe']],
+['{a}遊んで食べて整える一日','体を動かし、食べて、最後は整える定番の流れ。','気分転換の効果が高い組み合わせのため。','🎯',['#401020','#FF3D7B'],['fun','eat','cafe','onsen']]];
+const hm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function gen(c){const tr=c.t||S.set.t,bd=c.b||S.set.b,hr=c.h||5,tl={徒歩:'徒歩',自転車:'自転車',電車:'電車・徒歩',車:'車'}[tr]||tr,th=pick(TH);
+let ks=th[5].slice(0,hr<=3?3:hr<=5?4:5);const hit=[];
+c.kw.forEach(w=>{const k=Object.keys(C).find(k=>C[k].kw.some(y=>w.includes(y)||y.includes(w)));if(!k||ks.includes(k))return;const j=ks.findIndex((x,j)=>j>0&&x!=='eat'&&!hit.includes(x));if(j>0){ks[j]=k;hit.push(k)}});
+const bad=[...S.ng,c.avoid||''].filter(Boolean),seen=S.h.slice(0,6).flatMap(p=>p.s.map(s=>s.n));let t=hr>=5?600:780;
+let sp=ks.map((k,n)=>{const o=C[k].i.filter(x=>!bad.some(w=>x.includes(w))),f=o.filter(x=>!seen.includes(x)),nm=pick(f.length?f:o.length?o:C[k].i),mv=n<ks.length-1?5*(2+Math.floor(Math.random()*4)):0,s={t:hm(t),n:nm,k,d:C[k].d,c:C[k].c,m:C[k].m,mv:mv?tl+' 約'+mv+'分':''};t+=C[k].m+mv;return s});
+const sum=()=>sp.reduce((a,s)=>a+s.c,0);while(sum()>bd&&sp.length>2){const i=sp.reduce((m,s,j)=>s.c>sp[m].c?j:m,0);sp.splice(i,1)}
+if(sp.length)sp[sp.length-1].mv='';
+const tot=sp.reduce((a,s)=>a+s.m+(parseInt((s.mv.match(/約(\d+)分/)||[])[1])||0),0),ukw=c.kw.filter(w=>!Object.values(C).some(x=>x.kw.some(y=>w.includes(y)||y.includes(w))));
+const notes=['場所はまだ決まっていません。「地図で探す」から実在のお店を選んでください。','営業時間・定休日・料金は必ず公式情報で確認してください。料金は目安です。'];if(sum()>bd)notes.push('予算を少し超える可能性があります。');
+return{id:'plan-'+Math.random().toString(36).slice(2,9),at:Date.now(),c,m:c.m,title:th[0].replace('{a}',c.area?c.area+'で、':''),con:th[1]+(ukw.length?'「'+ukw.join('・')+'」も意識して選んでください。':''),re:th[2],em:th[3],hue:th[4],hr:Math.max(1,Math.ceil(tot/60)),bd:sum(),tr:tl,s:sp,notes}}
+const hav=(a,b)=>{const r=Math.PI/180,x=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const catOf=t=>t.amenity==='cafe'?'cafe':/^(restaurant|fast_food)$/.test(t.amenity)?'eat':t.amenity==='public_bath'?'onsen':t.natural==='beach'?'sea':/^(park|garden)$/.test(t.leisure)?'nature':/^(attraction|viewpoint|museum|gallery)$/.test(t.tourism)?'sight':'fun';
+const QS=['["amenity"~"^(restaurant|fast_food|cafe|public_bath)$"]','["tourism"~"^(attraction|viewpoint|museum|gallery)$"]','["leisure"~"^(park|garden|bowling_alley|amusement_arcade|escape_game|miniature_golf)$"]','["natural"="beach"]'];
+const ft=async(u,o,ms=20000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(u,{...o,signal:c.signal})}finally{clearTimeout(t)}};
+const toM=h=>+h.slice(0,2)*60+ +h.slice(3);
+async function enrich(p){const a=p.c.area;if(!a)return;try{
+const g=await(await ft('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ja&countrycodes=jp&q='+encodeURIComponent(a),{},10000)).json();
+if(!g[0]){p.notes.unshift('地域「'+a+'」が見つかりませんでした。別の表記でお試しください。');return}
+const c0={lat:+g[0].lat,lon:+g[0].lon},tr=p.c.t||S.set.t,R={徒歩:2000,自転車:5000,電車:10000,車:18000}[tr]||5000,V={徒歩:4.5,自転車:12,電車:22,車:28}[tr]||4.5;
+const q='[out:json][timeout:25];('+QS.map(x=>`nwr(around:${R},${c0.lat},${c0.lon})${x}["name"];`).join('')+');out center tags 250;';
+const d=await(await ft('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q)})).json();
+const bad=[...S.ng,p.c.avoid||''].filter(Boolean),seen=S.h.slice(0,6).flatMap(x=>x.s.map(s=>s.n));
+const all=d.elements.map(e=>({t:e.tags,lat:e.lat??(e.center&&e.center.lat),lon:e.lon??(e.center&&e.center.lon)})).filter(e=>e.lat&&e.lon&&e.t.opening_hours!=='off'&&!/^(no|private)$/.test(e.t.access||'')&&!e.t.disused).map(e=>({...e,n:e.t['name:ja']||e.t.name,k:catOf(e.t)})).filter(e=>!bad.some(w=>e.n.includes(w)));
+let cur=c0,got=0;const used=new Set();
+p.s.forEach(s=>{const sc=e=>(seen.includes(e.n)?9999:0)+hav(cur,e),pool=all.filter(e=>e.k===s.k&&!used.has(e.n)).sort((x,y)=>sc(x)-sc(y)).slice(0,8);if(!pool.length)return;
+const e=pick(pool),t=e.t;used.add(e.n);got++;cur=e;Object.assign(s,{n:e.n,v:1,lat:e.lat,lon:e.lon,d:'OpenStreetMapに登録されている施設です。',ad:t['addr:full']||[t['addr:city'],t['addr:suburb'],t['addr:quarter'],t['addr:neighbourhood'],t['addr:housenumber']].filter(Boolean).join(' '),hr:t.opening_hours})});
+if(!got){p.notes.unshift('この地域の施設を取得できなかったため、場所を決めない案です。');return}
+let t=toM(p.s[0].t),tot=0;p.s.forEach((s,i)=>{s.t=hm(t);t+=s.m;tot+=s.m;const n=p.s[i+1];if(!n)return;let mv;
+if(s.lat&&n.lat){const km=hav(s,n);mv=Math.max(5,Math.round(km*1.3/V*12)*5);s.mv=p.tr+' 約'+mv+'分(直線'+km.toFixed(1)+'km)'}else mv=parseInt((s.mv.match(/約(\d+)分/)||[])[1])||10;t+=mv;tot+=mv});
+p.hr=Math.max(1,Math.ceil(tot/60));p.notes[0]='場所はOpenStreetMapから選んでいます。営業状況は必ず確認してください。';
+}catch(e){p.notes.unshift('周辺の施設を取得できなかったため、場所を決めない案です。')}}
+const pc=new Map();
+function photos(){document.querySelectorAll('.ph').forEach(async el=>{const n=el.dataset.n;if(!pc.has(n)){try{const d=await(await ft('https://ja.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=600&gsrsearch='+encodeURIComponent(n),{},8000)).json();const x=Object.values((d.query&&d.query.pages)||{})[0];pc.set(n,x&&(x.title.includes(n)||n.includes(x.title))&&x.thumbnail?x.thumbnail.source:null)}catch(e){pc.set(n,null)}}
+const u=pc.get(n);if(u&&el.isConnected)el.innerHTML=`<img src="${esc(u)}" alt="${esc(n)}" loading="lazy" style="width:100%;height:140px;object-fit:cover;border-radius:12px;margin-top:8px"><p class="mute xs">画像: Wikipedia</p>`})}
+const rt=p=>{const v=p.s.filter(s=>s.v);if(v.length<2)return'';const m={徒歩:'walking',自転車:'bicycling',電車:'transit',車:'driving'}[p.c.t||S.set.t]||'walking',ll=s=>s.lat+','+s.lon;
+return`<a class="cta s" style="display:grid;place-items:center;text-decoration:none;margin-top:6px" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&origin=${ll(v[0])}&destination=${ll(v[v.length-1])}&waypoints=${v.slice(1,-1).map(ll).join('|')}&travelmode=${m}">経路を地図アプリで見る</a>`};
+let D={m:'random',kw:[]},toast='';
+const say=s=>{toast=s;render();setTimeout(()=>{toast='';render()},1600)};
+const tab=h=>{if(!h){$('#nav').innerHTML='';return}$('#nav').innerHTML=['home|✦|ホーム','fav|♡|お気に入り','hist|◷|履歴','set|⚙|設定'].map(x=>x.split('|')).map(([k,i,l])=>`<a href="#${k}" class="${h===k?'on':''}"><b>${i}</b>${l}</a>`).join('');$('#nav').className='bar'};
+const hd=t=>`<div style="display:flex;align-items:center;gap:6px;margin-bottom:8px"><button class="back" aria-label="戻る" data-a="back">←</button><h1 style="font-size:20px">${t}</h1></div>`;
+const rowH=(p,o)=>`<div class="card row"><a href="#${p.id}"><span class="th" style="background:linear-gradient(135deg,${p.hue[0]},${p.hue[1]})">${p.em}</span><span style="min-width:0"><b style="${S.d.includes(p.id)&&o?'text-decoration:line-through;color:var(--mute)':''}">${esc(p.title)}</b><span class="xs mute">${new Date(p.at).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}${p.c.kw.length?'・'+esc(p.c.kw.join('/')):''}</span></span></a>${o?`<button data-a="done" data-id="${p.id}" aria-label="実行済み" style="color:${S.d.includes(p.id)?'var(--lime)':'var(--mute)'}">✓</button>`:''}<button data-a="fav" data-id="${p.id}" aria-label="お気に入り" style="color:${S.f.includes(p.id)?'var(--lime)':'var(--mute)'}">${S.f.includes(p.id)?'♥':'♡'}</button></div>`;
+const F=(l,b)=>`<label class="f mute sm">${l}</label>${b}`,chips=(k,o)=>o.map(v=>`<button class="chip ${D[k]===v?'on':''}" data-a="set1" data-k="${k}" data-v="${v}">${v}</button>`).join('');
+let timer=null;
+function render(){const h=(location.hash||'#home').slice(1);let v='',n='';clearInterval(timer);
+if(h==='home'){n='home';const m=[['random','RANDOM','おまかせで一日を決める','🎲'],['keyword','KEYWORD','好きな言葉から広げる','#'],['custom','CUSTOM','条件を指定して絞る','⚙']];
+v=`<p class="logo">PICK ME<i>.</i></p><p class="mute sm">YOUR DAY, YOUR SURPRISE.</p><h2 style="font-size:22px;line-height:1.5;margin-top:36px">今日は、何をしよう。<br>選ぶのは、私たちに任せて。</h2>${m.map((x,i)=>`<button class="card mode ${i?'':'p'}" data-a="mode" data-v="${x[0]}"><em>${x[3]}</em><b>${x[1]}<span>${x[2]}</span></b></button>`).join('')}<h3 style="margin:34px 0 4px">最近のプラン</h3>${S.h.length?S.h.slice(0,4).map(p=>rowH(p)).join(''):'<p class="card sm mute" style="padding:16px;margin-top:12px">まだプランがありません。上のどれかを押して、最初の一日を決めましょう。</p>'}`}
+else if(h==='keyword'||h==='custom'){const c=h==='custom';v=hd(c?'CUSTOM':'KEYWORD')+F('キーワード(自由入力・最大6つ)',`<div style="display:flex;gap:8px"><input type="text" id="kw" placeholder="例:海辺 カフェ" maxlength="20"><button class="chip on" style="height:48px;margin:0;border-radius:12px" data-a="addkw">追加</button></div><div style="margin-top:12px">${D.kw.map(w=>`<button class="chip on" data-a="rmkw" data-v="${esc(w)}">${esc(w)} ×</button>`).join('')}</div><div>${['海','絶景','食べ放題','ドライブ','温泉','自然','アクティブ','夜景'].filter(w=>!D.kw.includes(w)).map(w=>`<button class="chip" data-a="addkw" data-v="${w}">${w}</button>`).join('')}</div>`)+
+(c?F('地域・場所','<input type="text" id="area" placeholder="例:横浜" maxlength="20" value="'+esc(D.area||'')+'">')+F('予算(円)','<input type="number" id="bd" inputmode="numeric" min="0" placeholder="'+S.set.b+'" value="'+(D.b||'')+'">')+F('所要時間',chips('h',[2,4,6,8]).replace(/>(\d)</g,'>$1時間<'))+F('移動手段',chips('t',['徒歩','電車','車','自転車']))+F('誰と行く',chips('w',['ひとり','友達','恋人','家族']))+F('避けたいこと','<input type="text" id="av" maxlength="30" value="'+esc(D.avoid||'')+'">'):'')+`<p role="alert" id="err" class="sm" style="color:#ff7b7b;margin-top:12px"></p><div class="fix"><button class="cta" data-a="go">プランを作る</button></div>`}
+else if(h==='gen'){v=`<div style="min-height:70vh;display:grid;place-content:center;text-align:center"><div class="orb"><i></i><s></s><u></u><p>PICK<span style="color:var(--lime)">.</span></p></div><p class="mute" id="gm" style="margin-top:40px">条件を読み解いています</p></div>`;const ms=['条件を読み解いています','意外な切り口を探しています','一日の流れを組み立てています'];let i=0;timer=setInterval(()=>{const e=$('#gm');if(e)e.textContent=ms[++i%3]},1000);
+setTimeout(async()=>{if((location.hash||'')!=='#gen')return;try{const p=gen(D);await enrich(p);if((location.hash||'')!=='#gen')return;S.h.unshift(p);S.h=S.h.slice(0,60);save();location.replace('#'+p.id)}catch(e){$('#app').innerHTML='<div style="min-height:70vh;display:grid;place-content:center;text-align:center"><p><b>プランを作れませんでした</b></p><p class="mute sm" style="margin:6px 0 20px">もう一度お試しください。</p><button class="cta" data-a="go">もう一度作る</button></div>'}},3200)}
+else if(h==='fav'||h==='hist'){n=h;const l=h==='fav'?S.h.filter(p=>S.f.includes(p.id)):S.h;v=`<h1 style="font-size:24px;margin:24px 0 8px">${h==='fav'?'お気に入り':'履歴'}</h1>${l.length?l.map(p=>rowH(p,h==='fav')).join(''):'<p class="card sm mute" style="padding:16px;margin-top:12px">'+(h==='fav'?'気に入ったプランのハートを押すと、ここに保存されます。':'作成したプランがここに並びます。')+'</p>'}`}
+else if(h==='set'){n='set';v=`<h1 style="font-size:24px;margin:24px 0 8px">設定</h1>${F('デフォルト予算(円)',`<input type="number" id="sb" inputmode="numeric" min="0" value="${S.set.b}">`)}${F('デフォルト移動手段',['徒歩','電車','車','自転車'].map(x=>`<button class="chip ${S.set.t===x?'on':''}" data-a="st" data-v="${x}">${x}</button>`).join(''))}${F('NG条件(避けたいこと)',`<div style="display:flex;gap:8px"><input type="text" id="ng" maxlength="20" placeholder="例:人混み"><button class="chip on" style="height:48px;margin:0;border-radius:12px" data-a="addng">追加</button></div><div style="margin-top:12px">${S.ng.map(w=>`<button class="chip on" data-a="rmng" data-v="${esc(w)}">${esc(w)} ×</button>`).join('')}</div>`)}${F('保存について','<p class="card sm mute" style="padding:14px">データはこの端末のブラウザ内にだけ保存されます。ログインや同期はありません。位置情報は使いません。</p>')}<button class="cta s" style="margin-top:28px;color:#ff7b7b;border-color:#5a2a2a" data-a="wipe">データを削除</button>`}
+else{const p=S.h.find(x=>x.id===h);if(!p)v=hd('プラン')+'<p class="mute">このプランは見つかりませんでした。ホームから新しく作れます。</p>';else{const f=S.f.includes(p.id),d=S.x.includes(p.id);
+v=`<div class="hero" style="background:linear-gradient(160deg,${p.hue[0]},${p.hue[1]}99 60%,#070A12)"><button class="back" data-a="home" style="position:absolute;left:10px;top:12px;background:rgba(0,0,0,.4);border-radius:50%" aria-label="ホーム">←</button><span class="em">${p.em}</span><h1>${esc(p.title)}</h1></div>
+<div class="st">${[['所要',p.hr+'時間'],['予算目安',yen(p.bd)],['移動',p.tr]].map(x=>`<div class="card"><p>${x[0]}</p><p>${x[1]}</p></div>`).join('')}</div>
+<p style="margin-top:22px">${esc(p.con)}</p><p class="mute sm" style="margin-top:10px">おすすめの理由:${esc(p.re)}</p><p class="mute xs" style="margin-top:8px">ルールベースで生成(AIではありません)</p>
+<h2 style="font-size:17px;margin-top:28px">一日の流れ</h2><ol>${p.s.map(s=>`<li><div class="card spot"><div style="display:flex;justify-content:space-between"><b>${s.t}</b><span class="mute sm">${yen(s.c)}・${s.m}分</span></div><p style="font-weight:700;margin-top:4px">${esc(s.n)}</p><p class="mute sm">${esc(s.d)}</p>${s.v?`<div class="ph" data-n="${esc(s.n)}"></div>${s.ad?`<p class="mute xs" style="margin-top:6px">住所: ${esc(s.ad)}</p>`:''}<p class="mute xs">営業時間: ${s.hr?esc(s.hr)+'(OSM記載・要確認)':'情報なし(要確認)'}</p><p class="xs" style="color:var(--azure)">OpenStreetMap(© OpenStreetMap contributors)に掲載。現在の営業状況は未確認</p><a href="https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lon}#map=17/${s.lat}/${s.lon}" target="_blank" rel="noreferrer">地図で開く</a>`:`<p class="xs" style="color:var(--azure);margin-top:6px">場所は未確認の提案です</p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.c.area||'')+' '+s.n)}" target="_blank" rel="noreferrer">地図で探す</a>`}</div>${s.mv?`<p class="mute xs" style="margin-top:6px">↓ ${esc(s.mv)}</p>`:''}</li>`).join('')}</ol>${rt(p)}
+<h2 style="font-size:17px;margin-top:20px">注意事項</h2><ul class="mute sm" style="padding-left:20px">${p.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<div class="fix"><button class="ic" data-a="fav" data-id="${p.id}" aria-label="お気に入り" style="color:${f?'var(--lime)':'inherit'}">${f?'♥':'♡'}</button><button class="ic" data-a="again" data-id="${p.id}" aria-label="別のプラン">↻</button><button class="cta ${d?'s':''}" data-a="dec" data-id="${p.id}" style="${d?'color:var(--lime);border-color:var(--lime)':''}">${d?'決定済み':'この予定に決定'}</button></div>`}}
+$('#app').innerHTML=v+(toast?`<div class="toast" role="status">${toast}</div>`:'');tab(n);if(!n)$('#nav').className='';else $('#nav').className='bar';photos()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v;
+const tg=(k,x)=>{S[k]=S[k].includes(x)?S[k].filter(y=>y!==x):[...S[k],x];save()};
+if(a==='back')history.back();else if(a==='home')location.hash='home';
+else if(a==='mode'){D={m:v,kw:[]};location.hash=v==='random'?'gen':v}
+else if(a==='addkw'){const i=$('#kw'),w=(v||i.value).trim().slice(0,20);if(w&&!D.kw.includes(w)&&D.kw.length<6)D.kw.push(w);keep();render()}
+else if(a==='rmkw'){D.kw=D.kw.filter(x=>x!==v);keep();render()}
+else if(a==='set1'){keep();D[b.dataset.k]=isNaN(v)?v:+v;render()}
+else if(a==='go'){keep();const i=$('#kw');if(i&&i.value.trim()&&D.kw.length<6)D.kw.push(i.value.trim().slice(0,20));if(D.m==='keyword'&&!D.kw.length){$('#err').textContent='キーワードを1つ以上選んでください';return}if(D.b<0){$('#err').textContent='予算は0以上で入力してください';return}location.hash==='#gen'?render():location.hash='gen'}
+else if(a==='fav'){tg('f',id);render();say(S.f.includes(id)?'お気に入りに保存しました':'お気に入りを解除しました')}
+else if(a==='done'){tg('x',id);render()}
+else if(a==='dec'){tg('d',id);say(S.d.includes(id)?'この予定に決定しました':'決定を取り消しました')}
+else if(a==='again'){const p=S.h.find(x=>x.id===id);D={...p.c};location.hash==='#gen'?render():location.hash='gen'}
+else if(a==='st'){S.set.t=v;save();render()}
+else if(a==='addng'){const w=$('#ng').value.trim().slice(0,20);if(w&&!S.ng.includes(w)){S.ng.push(w);save()}render()}
+else if(a==='rmng'){tg('ng',v);render()}
+else if(a==='wipe'){if(b.dataset.ok){S={h:[],f:[],d:[],x:[],ng:[],set:{b:10000,t:'電車'}};save();render()}else{b.dataset.ok=1;b.textContent='もう一度押すと、すべて削除します'}}});
+function keep(){const g=i=>$(i)?$(i).value:undefined;if(g('#area')!==undefined)D.area=g('#area').trim();if(g('#bd'))D.b=Math.max(0,+g('#bd'));if(g('#av')!==undefined)D.avoid=g('#av').trim()}
+document.addEventListener('change',e=>{if(e.target.id==='sb'){S.set.b=Math.max(0,+e.target.value||0);save()}});
+window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render()});render();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
